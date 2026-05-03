@@ -1,0 +1,12 @@
+@import "styles/mixins";
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px));
+
+  @include mobile {
+    padding-bottom: calc(148px + $footer-height + env(safe-area-inset-bottom, 0px));
+  }
+}

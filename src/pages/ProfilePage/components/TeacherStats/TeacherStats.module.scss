@@ -1,0 +1,379 @@
+@import "styles/mixins";
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.selector {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  color: $color-white-secondary;
+}
+
+.periodRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  @include media-down(sm) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.refreshBtn {
+  padding: 10px 20px;
+  font-size: 13px;
+  border-radius: 10px;
+  height: 40px;
+}
+
+.summaryCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 12px;
+  border-radius: 12px;
+  background: $color-bg-secondary;
+  border: 1px solid $color-bg-tertiary;
+}
+
+.cardValue {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.cardLabel {
+  font-size: 12px;
+  color: $color-white-secondary;
+  text-align: center;
+}
+
+.tableSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tableScroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.subTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.table {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: min-content;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid $color-bg-tertiary;
+}
+
+/* Outer grid задаёт дорожки на всю таблицу; строки через subgrid — одна колонка «Имя/Дата» по всем строкам */
+.table_byLesson {
+  display: grid;
+  grid-template-columns:
+    minmax(96px, 1fr)
+    minmax(76px, 92px)
+    minmax(76px, 92px)
+    minmax(108px, 124px)
+    minmax(44px, 56px);
+  column-gap: 12px;
+
+  .tableHeader,
+  .tableRow {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    padding: 10px 16px;
+  }
+}
+
+.table_byStudent {
+  display: grid;
+  grid-template-columns:
+    minmax(120px, 1fr)
+    minmax(76px, 92px)
+    minmax(76px, 92px)
+    minmax(108px, 124px)
+    minmax(44px, 56px);
+  column-gap: 12px;
+
+  .tableHeader,
+  .tableRow {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    padding: 10px 16px;
+  }
+}
+
+@include media-up(md) {
+  .table_byLesson {
+    grid-template-columns:
+      minmax(96px, max-content)
+      repeat(4, minmax(0, 1fr));
+  }
+
+  .table_byStudent {
+    grid-template-columns:
+      minmax(120px, max-content)
+      repeat(4, minmax(0, 1fr));
+  }
+}
+
+@supports not (grid-template-columns: subgrid) {
+  .table_byLesson {
+    display: block;
+  }
+
+  .table_byStudent {
+    display: block;
+  }
+
+  .table_byLesson .tableHeader,
+  .table_byLesson .tableRow {
+    align-items: center;
+    display: grid;
+    grid-column: auto;
+    grid-template-columns:
+      minmax(96px, 1fr)
+      minmax(76px, 92px)
+      minmax(76px, 92px)
+      minmax(108px, 124px)
+      minmax(44px, 56px);
+    column-gap: 12px;
+    padding: 10px 16px;
+  }
+
+  .table_byStudent .tableHeader,
+  .table_byStudent .tableRow {
+    align-items: center;
+    display: grid;
+    grid-column: auto;
+    grid-template-columns:
+      minmax(120px, 1fr)
+      minmax(76px, 92px)
+      minmax(76px, 92px)
+      minmax(108px, 124px)
+      minmax(44px, 56px);
+    column-gap: 12px;
+    padding: 10px 16px;
+  }
+
+  @include media-up(md) {
+    .table_byLesson .tableHeader,
+    .table_byLesson .tableRow {
+      grid-template-columns:
+        minmax(96px, max-content)
+        repeat(4, minmax(0, 1fr));
+    }
+
+    .table_byStudent .tableHeader,
+    .table_byStudent .tableRow {
+      grid-template-columns:
+        minmax(120px, max-content)
+        repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+.tableHeader {
+  background: $color-bg-tertiary;
+  font-size: 12px;
+  font-weight: 600;
+  color: $color-white-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tableRow {
+  font-size: 14px;
+  background: $color-bg-secondary;
+  border-bottom: 1px solid $color-bg-tertiary;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.colDate {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  justify-self: stretch;
+
+  @include media-down(sm) {
+    font-size: 13px;
+  }
+}
+
+.colName {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  justify-self: stretch;
+
+  @include media-down(sm) {
+    font-size: 13px;
+  }
+}
+
+.colNum {
+  box-sizing: border-box;
+  min-width: 0;
+  text-align: center;
+  justify-self: stretch;
+
+  @include media-down(sm) {
+    font-size: 13px;
+  }
+}
+
+.colPct {
+  box-sizing: border-box;
+  min-width: 0;
+  padding-left: 2px;
+  padding-right: 2px;
+  text-align: center;
+  justify-self: stretch;
+
+  @include media-down(sm) {
+    font-size: 13px;
+  }
+}
+
+.colTotalLabel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: none;
+  justify-self: stretch;
+}
+
+.colTotalLabelMain {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: $color-white-secondary;
+  text-transform: uppercase;
+}
+
+.colTotalLabelSub {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: $color-white-secondary;
+  text-transform: uppercase;
+}
+
+.percent {
+  font-weight: 600;
+}
+
+.compareSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.toggleCompare {
+  all: unset;
+  font-size: 14px;
+  color: $color-accent;
+  cursor: pointer;
+  font-weight: 500;
+
+  @include hover {
+    text-decoration: underline;
+  }
+}
+
+.compareBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid $color-bg-tertiary;
+}
+
+.compareResults {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.compareRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: $color-bg-tertiary;
+}
+
+.compareLabel {
+  font-size: 14px;
+  color: $color-white-secondary;
+}
+
+.compareValue {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.exportBtn {
+  align-self: flex-start;
+  padding: 10px 24px;
+  font-size: 14px;
+  border-radius: 10px;
+}
