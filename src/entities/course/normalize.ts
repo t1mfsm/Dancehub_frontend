@@ -68,6 +68,29 @@ export function normalizeCourseDetail(data: CourseDetailServer): CourseDetailCli
     canCancelEnrollment: data.can_cancel_enrollment ?? true,
     canEdit: data.can_edit ?? true,
     firstLessonAt: data.first_lesson_at ?? undefined,
+    viewerEnrollmentStatus: (data.viewer_enrollment_status as
+      | 'active'
+      | 'completed'
+      | 'cancelled'
+      | 'pending'
+      | null
+      | undefined) ?? null,
+    viewerPaid: data.viewer_paid ?? false,
+    viewerPaymentOrder: data.viewer_payment_order
+      ? {
+          id: data.viewer_payment_order.id,
+          orderNumber: data.viewer_payment_order.order_number,
+          token: data.viewer_payment_order.token,
+          amount: data.viewer_payment_order.amount,
+          status: data.viewer_payment_order.status,
+          expiresAt: data.viewer_payment_order.expires_at,
+          paidAt: data.viewer_payment_order.paid_at ?? null,
+          receiptEmail: data.viewer_payment_order.receipt_email ?? '',
+          paymentMethod: data.viewer_payment_order.payment_method ?? '',
+          courseId: data.viewer_payment_order.course_id,
+          courseName: data.viewer_payment_order.course_name,
+        }
+      : null,
     activityStatus: parseCourseActivityStatus(data.status),
   };
 }

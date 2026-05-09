@@ -66,6 +66,8 @@ export function normalizeCourseListItem(data: CourseListItemServer): CourseListI
       track: '',
       url: '',
     },
+    canEnroll: data.can_enroll ?? true,
+    firstLessonAt: data.first_lesson_at ?? undefined,
     activityStatus: parseCourseActivityStatus(data.status),
   };
 }

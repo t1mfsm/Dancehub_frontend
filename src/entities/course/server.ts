@@ -35,6 +35,21 @@ export type CourseDetailServer = {
   can_cancel_enrollment?: boolean;
   can_edit?: boolean;
   first_lesson_at?: string | null;
+  viewer_enrollment_status?: string | null;
+  viewer_paid?: boolean;
+  viewer_payment_order?: {
+    id: number;
+    order_number: string;
+    token: string;
+    amount: number;
+    status: string;
+    expires_at: string;
+    paid_at?: string | null;
+    receipt_email?: string;
+    payment_method?: string;
+    course_id: number;
+    course_name: string;
+  } | null;
 };
 
 export type CourseDetailResponseServer = CourseDetailServer;

@@ -9,8 +9,7 @@ import { Row } from 'components/common/Row';
 import { ENDPOINTS } from 'config/api';
 import { CourseActivityStatus } from 'config';
 import { RoutePath } from 'config/router/paths';
-import type { EnrollmentStatus } from 'config/users';
-import type { CourseDetailServer } from 'entities/course/server';
+import type { PaymentOrderResponseServer } from 'entities/payment';
 import type { ErrorResponse } from 'store/globals/api/types';
 import { useRootStore } from 'store/globals/root';
 import { useUserStore } from 'store/hooks';
@@ -28,7 +27,6 @@ const CoursePage: React.FC = () => {
 
   const courseStore = useLocalStore(() => new CourseStore(rootStore));
   const [enrolling, setEnrolling] = React.useState(false);
-  const [enrollmentStatus, setEnrollmentStatus] = React.useState<EnrollmentStatus | null>(null);
   const numericCourseId = Number(id);
 
   React.useEffect(() => {
@@ -42,11 +40,10 @@ const CoursePage: React.FC = () => {
   const courseData = courseStore.course;
   const isLoggedIn = Boolean(userStore.user);
   const isFavorite = Boolean(courseData && userStore.user?.favoriteCourseIds?.includes(courseData.id));
-
-  const isEnrolled = React.useMemo(
-    () => enrollmentStatus === 'active' || enrollmentStatus === 'pending',
-    [enrollmentStatus]
-  );
+  const enrollmentStatus = courseData?.viewerEnrollmentStatus ?? null;
+  const pendingPaymentOrder = courseData?.viewerPaymentOrder ?? null;
+  const isPendingPayment = enrollmentStatus === 'pending' && Boolean(pendingPaymentOrder);
+  const isEnrolled = enrollmentStatus === 'active' || enrollmentStatus === 'completed';
 
   const scheduleLines = React.useMemo(
     () => (courseData ? getScheduleLines(courseData) : []),
@@ -71,22 +68,19 @@ const CoursePage: React.FC = () => {
 
     setEnrolling(true);
     const response = await rootStore.apiStore
-      .createExtendedRequest<CourseDetailServer, ErrorResponse>({
+      .createExtendedRequest<PaymentOrderResponseServer, ErrorResponse>({
         ...ENDPOINTS.courses.enroll(courseData.id, 'POST'),
         showExpectedError: false,
         showUnexpectedError: true,
       })
       .call();
 
-    if (!response.isError) {
-      setEnrollmentStatus('active');
-      void courseStore.loadCourse(courseData.id);
-      void rootStore.coursesStore.loadCourses();
-      void rootStore.notificationsStore.load();
-    }
-
     setEnrolling(false);
-  }, [courseData, courseStore, enrolling, isLoggedIn, navigate, rootStore]);
+
+    if (!response.isError) {
+      navigate(generatePath(RoutePath.payment, { token: response.data.payment_order.token }));
+    }
+  }, [courseData, enrolling, isLoggedIn, navigate, rootStore]);
 
   const handleCancel = React.useCallback(async () => {
     if (!courseData || enrolling) {
@@ -102,14 +96,13 @@ const CoursePage: React.FC = () => {
       })
       .call();
 
+    setEnrolling(false);
+
     if (!response.isError) {
-      setEnrollmentStatus('cancelled');
       void courseStore.loadCourse(courseData.id);
       void rootStore.coursesStore.loadCourses();
       void rootStore.notificationsStore.load();
     }
-
-    setEnrolling(false);
   }, [courseData, courseStore, enrolling, rootStore]);
 
   const goToTeacher = React.useCallback(
@@ -137,49 +130,19 @@ const CoursePage: React.FC = () => {
     void courseStore.toggleFavorite(isFavorite);
   }, [courseData, courseStore, isFavorite, isLoggedIn, navigate]);
 
-  React.useEffect(() => {
-    if (!isLoggedIn || !courseData) {
-      setEnrollmentStatus(null);
+  const handlePrimaryAction = React.useCallback(() => {
+    if (isPendingPayment && pendingPaymentOrder) {
+      navigate(generatePath(RoutePath.payment, { token: pendingPaymentOrder.token }));
 
-      return undefined;
+      return;
     }
 
-    let cancelled = false;
-
-    const loadEnrollmentStatus = async (): Promise<void> => {
-      const response = await rootStore.apiStore
-        .createExtendedRequest<CourseDetailServer[], ErrorResponse>({
-          ...ENDPOINTS.myCourses,
-          showExpectedError: false,
-          showUnexpectedError: false,
-        })
-        .call();
-
-      if (cancelled || response.isError) {
-        return;
-      }
-
-      const enrolledCourse = response.data.find((course) => course.id === courseData.id);
-
-      setEnrollmentStatus(
-        enrolledCourse ? (enrolledCourse.status === 'completed' ? 'completed' : 'active') : null
-      );
-    };
-
-    void loadEnrollmentStatus();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [courseData, isLoggedIn, rootStore]);
-
-  const handleEnrollClick = React.useCallback(() => {
     if (isEnrolled) {
       void handleCancel();
     } else {
       void handleEnroll();
     }
-  }, [handleCancel, handleEnroll, isEnrolled]);
+  }, [handleCancel, handleEnroll, isEnrolled, isPendingPayment, navigate, pendingPaymentOrder]);
 
   if (!id || !Number.isFinite(numericCourseId) || numericCourseId <= 0) {
     return <Navigate to={RoutePath.root} />;
@@ -201,15 +164,18 @@ const CoursePage: React.FC = () => {
   const enrollmentAllowed = isEnrolled
     ? courseData.canCancelEnrollment !== false
     : courseData.canEnroll !== false;
-  const enrollButtonLabel = enrolling
+  const canCancelReservation = courseData.canCancelEnrollment !== false;
+  const primaryButtonLabel = enrolling
     ? 'Загрузка...'
-    : isEnrolled
-      ? enrollmentAllowed
-        ? 'Отменить запись'
-        : 'Отмена записи закрыта'
-      : enrollmentAllowed
-        ? 'Записаться'
-        : 'Запись закрыта';
+    : isPendingPayment
+      ? 'Перейти к оплате'
+      : isEnrolled
+        ? enrollmentAllowed
+          ? 'Отменить запись'
+          : 'Отмена записи закрыта'
+        : enrollmentAllowed
+          ? 'Записаться и оплатить'
+          : 'Запись закрыта';
 
   return (
     <InfoPage
@@ -220,14 +186,26 @@ const CoursePage: React.FC = () => {
       onToggleLike={handleToggleFavorite}
       button={
         !isCourseCompleted ? (
-          <Button
-            mode={isEnrolled ? 'dark' : 'purple'}
-            className={s.enrollBtn}
-            onClick={handleEnrollClick}
-            disabled={enrolling || !enrollmentAllowed}
-          >
-            {enrollButtonLabel}
-          </Button>
+          <div className={s.actions}>
+            <Button
+              mode={isPendingPayment || !isEnrolled ? 'purple' : 'dark'}
+              className={s.enrollBtn}
+              onClick={handlePrimaryAction}
+              disabled={enrolling || (!isPendingPayment && !enrollmentAllowed)}
+            >
+              {primaryButtonLabel}
+            </Button>
+            {isPendingPayment && (
+              <Button
+                mode="dark"
+                className={s.secondaryBtn}
+                onClick={() => void handleCancel()}
+                disabled={enrolling || !canCancelReservation}
+              >
+                {canCancelReservation ? 'Отменить бронь' : 'Отмена брони закрыта'}
+              </Button>
+            )}
+          </div>
         ) : undefined
       }
     >

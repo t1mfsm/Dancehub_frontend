@@ -83,6 +83,10 @@ export class FiltersStore implements ILocalStore {
       filterDateFrom?.getFullYear() ?? filterDateTo?.getFullYear() ?? new Date().getFullYear();
 
     return courses.filter((course) => {
+      if (course.canEnroll === false) {
+        return false;
+      }
+
       if ((course.spotsLeft ?? 0) <= 0) {
         return false;
       }

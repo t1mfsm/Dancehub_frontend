@@ -3,6 +3,7 @@ import { teacherImages } from 'assets/images/teachers';
 
 import type { CourseActivityStatus } from './courseActivity';
 import type { CourseLevel } from './levels';
+import type { EnrollmentStatus } from './users';
 
 export type ScheduleEntry = {
   weekday: string;
@@ -30,6 +31,20 @@ export type Teacher = {
   reviews: Review[];
 };
 
+export type ViewerPaymentOrder = {
+  id: number;
+  orderNumber: string;
+  token: string;
+  amount: number;
+  status: string;
+  expiresAt: string;
+  paidAt?: string | null;
+  receiptEmail?: string;
+  paymentMethod?: string;
+  courseId: number;
+  courseName: string;
+};
+
 export type CourseConfigItem = {
   id: number;
   name: string;
@@ -55,6 +70,9 @@ export type CourseConfigItem = {
   canCancelEnrollment?: boolean;
   canEdit?: boolean;
   firstLessonAt?: string;
+  viewerEnrollmentStatus?: EnrollmentStatus | null;
+  viewerPaid?: boolean;
+  viewerPaymentOrder?: ViewerPaymentOrder | null;
   /** Витрина: active — пока не прошла дата окончания; completed — иначе. По умолчанию active. */
   activityStatus?: CourseActivityStatus;
 };

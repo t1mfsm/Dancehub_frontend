@@ -21,6 +21,8 @@ export type CourseListItemServer = {
   studio: string;
   schedule: ScheduleEntryServer[];
   spots_left: number;
+  can_enroll?: boolean;
+  first_lesson_at?: string | null;
 };
 
 export type CourseListResponseServer = CourseListItemServer[] | { results: CourseListItemServer[] };

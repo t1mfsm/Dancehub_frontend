@@ -6,6 +6,8 @@ export enum RoutePath {
   survey = '/survey',
   home = '/home',
   course = '/course/:id',
+  payment = '/payment/:token',
+  paymentSbp = '/payment/:token/sbp',
   teacher = '/teacher/:id',
   calendar = '/calendar',
   map = '/map',

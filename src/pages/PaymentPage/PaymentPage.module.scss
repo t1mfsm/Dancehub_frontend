@@ -1,0 +1,379 @@
+.page {
+  display: grid;
+  gap: 24px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+  color: #fff;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  padding: 28px;
+  background:
+    radial-gradient(circle at top right, rgba(150, 24, 255, 0.32), transparent 35%),
+    radial-gradient(circle at bottom left, rgba(53, 120, 255, 0.18), transparent 32%),
+    #111317;
+}
+
+.heroTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.title {
+  margin: 16px 0 8px;
+  font-size: 38px;
+  line-height: 1.05;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 560px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.timer {
+  min-width: 164px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.timerLabel {
+  display: block;
+  margin-bottom: 6px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.timerValue {
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.timerWarning {
+  color: #ffb8d2;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  gap: 24px;
+}
+
+.panel,
+.summary {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  padding: 28px;
+  background: #111317;
+}
+
+.sectionTitle {
+  margin: 0 0 18px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.emailWrap {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.label {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.input,
+.methodButton {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: #171a20;
+  color: #fff;
+}
+
+.input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 18px;
+  font-size: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input:focus {
+  border-color: rgba(152, 71, 255, 0.9);
+  box-shadow: 0 0 0 3px rgba(152, 71, 255, 0.16);
+  outline: none;
+}
+
+.inputError {
+  border-color: rgba(255, 96, 132, 0.9);
+}
+
+.fieldError {
+  color: #ff8fb1;
+  font-size: 13px;
+}
+
+.methodGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.methodButton {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.methodButtonActive {
+  border-color: rgba(152, 71, 255, 0.9);
+  background: linear-gradient(180deg, rgba(152, 71, 255, 0.22), rgba(152, 71, 255, 0.08));
+}
+
+.methodTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.methodText {
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.formGridWide {
+  grid-column: 1 / -1;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.actionButton {
+  min-width: 180px;
+}
+
+.summaryList {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  font-size: 15px;
+}
+
+.summaryLabel {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.summaryValue {
+  text-align: right;
+  font-weight: 600;
+}
+
+.amount {
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.qrWrap {
+  display: grid;
+  gap: 20px;
+}
+
+.qrCard {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background: radial-gradient(circle at top, rgba(152, 71, 255, 0.18), transparent 70%), #171a20;
+}
+
+.qrImage {
+  width: min(100%, 280px);
+  aspect-ratio: 1;
+  border-radius: 22px;
+  background: #fff;
+  padding: 16px;
+}
+
+.qrHint {
+  margin: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.55;
+}
+
+.muted {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.inlineLink {
+  color: #c28cff;
+  text-decoration: none;
+}
+
+.inlineLink:hover {
+  text-decoration: underline;
+}
+
+.emptyState {
+  display: grid;
+  gap: 10px;
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.expiredScreen {
+  display: grid;
+  gap: 14px;
+  place-items: center;
+  min-height: 55vh;
+  text-align: center;
+}
+
+.expiredTitle {
+  margin: 0;
+  font-size: 30px;
+}
+
+.expiredText {
+  margin: 0;
+  max-width: 420px;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.55;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(8, 10, 14, 0.8);
+  backdrop-filter: blur(12px);
+}
+
+.modal {
+  position: fixed;
+  z-index: 41;
+  top: 50%;
+  left: 50%;
+  width: min(560px, calc(100vw - 32px));
+  transform: translate(-50%, -50%);
+  padding: 28px;
+  border-radius: 28px;
+  background: #111317;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.modalIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #b43eff, #7a18c8);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.modalTitle {
+  margin: 0 0 10px;
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.modalText {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.6;
+}
+
+.modalActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.modalButton {
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 32px 16px 56px;
+  }
+
+  .heroTop,
+  .content,
+  .actions,
+  .modalActions {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .formGrid,
+  .methodGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .timer {
+    min-width: unset;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+}

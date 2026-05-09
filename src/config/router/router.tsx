@@ -8,6 +8,8 @@ import CalendarPage from 'pages/CalendarPage/CalendarPage';
 import { CoursePage } from 'pages/CoursePage';
 import { HomePage } from 'pages/HomePage';
 import MapPage from 'pages/MapPage/MapPage';
+import PaymentPage from 'pages/PaymentPage/PaymentPage';
+import PaymentSbpPage from 'pages/PaymentPage/PaymentSbpPage';
 import ProfilePage from 'pages/ProfilePage/ProfilePage';
 import SurveyPage from 'pages/SurveyPage/SurveyPage';
 import { TeacherPage } from 'pages/TeacherPage';
@@ -44,6 +46,14 @@ export const ROUTER = createBrowserRouter([
       {
         path: RoutePath.course,
         element: <CoursePage />,
+      },
+      {
+        path: RoutePath.payment,
+        element: <PaymentPage />,
+      },
+      {
+        path: RoutePath.paymentSbp,
+        element: <PaymentSbpPage />,
       },
       {
         path: RoutePath.teacher,

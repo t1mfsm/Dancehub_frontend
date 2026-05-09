@@ -23,5 +23,7 @@ export type CourseListItemClient = {
   capacity: number;
   spotsLeft: number;
   music: { artist: string; track: string; url: string };
+  canEnroll?: boolean;
+  firstLessonAt?: string;
   activityStatus?: CourseActivityStatus;
 };
