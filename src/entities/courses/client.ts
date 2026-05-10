@@ -5,6 +5,7 @@
 import type { CourseActivityStatus } from 'config/courseActivity';
 import type { ScheduleEntry, Teacher } from 'config/cards';
 import type { CourseLevel } from 'config/levels';
+import type { EnrollmentStatus } from 'config/users';
 
 export type CourseListItemClient = {
   id: number;
@@ -24,6 +25,23 @@ export type CourseListItemClient = {
   spotsLeft: number;
   music: { artist: string; track: string; url: string };
   canEnroll?: boolean;
+  canCancelEnrollment?: boolean;
+  canEdit?: boolean;
   firstLessonAt?: string;
+  viewerEnrollmentStatus?: EnrollmentStatus | null;
+  viewerPaid?: boolean;
+  viewerPaymentOrder?: {
+    id: number;
+    orderNumber: string;
+    token: string;
+    amount: number;
+    status: string;
+    expiresAt: string;
+    paidAt?: string | null;
+    receiptEmail?: string;
+    paymentMethod?: string;
+    courseId: number;
+    courseName: string;
+  } | null;
   activityStatus?: CourseActivityStatus;
 };

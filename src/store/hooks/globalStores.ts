@@ -29,6 +29,8 @@ export const useDanceStylesStore = createSubStoreHook('danceStylesStore');
 
 export const useNotificationsStore = createSubStoreHook('notificationsStore');
 
+export const useRecommendationsStore = createSubStoreHook('recommendationsStore');
+
 export const useRouterStore = createSubStoreHook('routerStore');
 
 export const useUserStore = createSubStoreHook('userStore');

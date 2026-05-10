@@ -87,6 +87,13 @@ export class FiltersStore implements ILocalStore {
         return false;
       }
 
+      if (
+        course.viewerEnrollmentStatus === 'active' ||
+        course.viewerEnrollmentStatus === 'pending'
+      ) {
+        return false;
+      }
+
       if ((course.spotsLeft ?? 0) <= 0) {
         return false;
       }

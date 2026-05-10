@@ -5,6 +5,7 @@ import { IApiStore } from '../api/declaration';
 import { IAppParamsStore } from '../appParams/declaration';
 import { IDanceStylesStore } from '../danceStyles/declaration';
 import { INotificationsStore } from '../notifications/declaration';
+import { IRecommendationsStore } from '../recommendations/declaration';
 import { IRouterStore } from '../router/declaration';
 import { ISnackbarStore } from '../snackbar/declaration';
 import { IStorageStore } from '../storage/declaration';
@@ -22,6 +23,8 @@ export interface IRootStore {
   danceStylesStore: IDanceStylesStore;
 
   notificationsStore: INotificationsStore;
+
+  recommendationsStore: IRecommendationsStore;
 
   routerStore: IRouterStore;
 

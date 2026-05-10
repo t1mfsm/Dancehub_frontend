@@ -22,6 +22,7 @@ const HomePage: React.FC = () => {
   const isMobile = useMediaQuery('(max-width: 992px)');
   const [isFiltersOpen, setIsFiltersOpen] = React.useState(false);
   const homeStore = rootStore.coursesStore;
+  const recommendationsStore = rootStore.recommendationsStore;
 
   const handleClose = React.useCallback(() => setIsFiltersOpen(false), []);
 
@@ -61,8 +62,29 @@ const HomePage: React.FC = () => {
     };
   }, [isFiltersOpen, isMobile]);
 
+  const sortedCatalogCourses = React.useMemo(() => {
+    const recommendationScoreMap = new Map(
+      recommendationsStore.items.map((item) => [item.course.id, item.score])
+    );
+
+    if (recommendationScoreMap.size === 0) {
+      return filtersStore.filteredCourses;
+    }
+
+    return [...filtersStore.filteredCourses].sort((left, right) => {
+      const leftScore = recommendationScoreMap.get(left.id) ?? Number.NEGATIVE_INFINITY;
+      const rightScore = recommendationScoreMap.get(right.id) ?? Number.NEGATIVE_INFINITY;
+
+      if (leftScore !== rightScore) {
+        return rightScore - leftScore;
+      }
+
+      return 0;
+    });
+  }, [filtersStore.filteredCourses, recommendationsStore.items]);
+
   const { setSearch, filteredCourses, isEmpty } = useCoursesSearch(
-    filtersStore.filteredCourses,
+    sortedCatalogCourses,
     300,
     queryParams.search
   );
@@ -136,10 +158,13 @@ const HomePage: React.FC = () => {
     scrollToAnchor();
   }, [currentPage, scrollToAnchor]);
 
-  const recommendationsItems = React.useMemo(
-    () => filtersStore.filteredCourses.slice(0, 6),
-    [filtersStore.filteredCourses]
-  );
+  const recommendationsItems = React.useMemo(() => {
+    if (recommendationsStore.items.length > 0) {
+      return recommendationsStore.items.map((item) => item.course).slice(0, 6);
+    }
+
+    return filtersStore.filteredCourses.slice(0, 6);
+  }, [filtersStore.filteredCourses, recommendationsStore.items]);
   const showInitialLoader = homeStore.isLoading && homeStore.courses.length === 0;
 
   return (

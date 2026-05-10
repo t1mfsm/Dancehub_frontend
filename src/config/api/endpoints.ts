@@ -53,6 +53,11 @@ export const ENDPOINTS = {
     detail: (id: number, method: EndpointType['method'] = 'PATCH'): EndpointType =>
       createApiEndpoint(`notifications/${id}/`, method),
   },
+  recommendations: {
+    list: createApiEndpoint('recommendations/', 'GET'),
+    rebuild: createApiEndpoint('recommendations/rebuild/', 'POST'),
+    trackView: (courseId: number): EndpointType => createApiEndpoint(`course-views/${courseId}/`, 'POST'),
+  },
   payments: {
     detail: (token: string): EndpointType => createApiEndpoint(`payment-orders/${token}/`, 'GET'),
     payCard: (token: string): EndpointType => createApiEndpoint(`payment-orders/${token}/pay-card/`, 'POST'),

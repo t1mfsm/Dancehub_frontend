@@ -1,6 +1,7 @@
 import type { ScheduleEntry } from 'config/cards';
 import { parseCourseActivityStatus } from 'config/courseActivity';
 import type { CourseLevel } from 'config/levels';
+import type { EnrollmentStatus } from 'config/users';
 import { formatClockToHhMm } from 'utils/dateUtils';
 
 import type { CourseListItemClient } from './client';
@@ -12,6 +13,18 @@ const LEVEL_MAP: Record<string, CourseLevel> = {
   advanced: 'Продвинутые',
   any: 'Любой уровень',
 };
+
+function parseEnrollmentStatus(value: string | null | undefined): EnrollmentStatus | null {
+  switch (value) {
+    case 'active':
+    case 'completed':
+    case 'cancelled':
+    case 'pending':
+      return value;
+    default:
+      return null;
+  }
+}
 
 function formatShortDate(iso: string): string {
   if (!iso) {
@@ -67,7 +80,26 @@ export function normalizeCourseListItem(data: CourseListItemServer): CourseListI
       url: '',
     },
     canEnroll: data.can_enroll ?? true,
+    canCancelEnrollment: data.can_cancel_enrollment ?? true,
+    canEdit: data.can_edit ?? true,
     firstLessonAt: data.first_lesson_at ?? undefined,
+    viewerEnrollmentStatus: parseEnrollmentStatus(data.viewer_enrollment_status),
+    viewerPaid: data.viewer_paid ?? false,
+    viewerPaymentOrder: data.viewer_payment_order
+      ? {
+          id: data.viewer_payment_order.id,
+          orderNumber: data.viewer_payment_order.order_number,
+          token: data.viewer_payment_order.token,
+          amount: data.viewer_payment_order.amount,
+          status: data.viewer_payment_order.status,
+          expiresAt: data.viewer_payment_order.expires_at,
+          paidAt: data.viewer_payment_order.paid_at ?? null,
+          receiptEmail: data.viewer_payment_order.receipt_email,
+          paymentMethod: data.viewer_payment_order.payment_method,
+          courseId: data.viewer_payment_order.course_id,
+          courseName: data.viewer_payment_order.course_name,
+        }
+      : null,
     activityStatus: parseCourseActivityStatus(data.status),
   };
 }

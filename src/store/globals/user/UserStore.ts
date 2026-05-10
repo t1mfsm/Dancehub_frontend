@@ -71,6 +71,7 @@ export class UserStore<UserT extends UserClient = UserClient> implements IUserSt
     this._user.setValue(user);
     this._flags.setValue(user.flags ?? {});
     void this.rootStore.notificationsStore.load();
+    void this.rootStore.recommendationsStore.load();
   };
 
   logout = (): void => {
@@ -88,6 +89,7 @@ export class UserStore<UserT extends UserClient = UserClient> implements IUserSt
     this._user.setValue(null);
     this._flags.setValue({});
     this.rootStore.notificationsStore.clear();
+    this.rootStore.recommendationsStore.clear();
   };
 
   refreshUser = (): void => {
@@ -161,6 +163,7 @@ export class UserStore<UserT extends UserClient = UserClient> implements IUserSt
       this._user.setValue(null);
       this._flags.setValue({});
       this.rootStore.notificationsStore.clear();
+      this.rootStore.recommendationsStore.clear();
 
       return null;
     }
@@ -170,6 +173,7 @@ export class UserStore<UserT extends UserClient = UserClient> implements IUserSt
     this._user.setValue(normalizedUser);
     this._flags.setValue(normalizedUser.flags ?? {});
     void this.rootStore.notificationsStore.load();
+    void this.rootStore.recommendationsStore.load();
 
     return normalizedUser;
   };
@@ -185,6 +189,7 @@ export class UserStore<UserT extends UserClient = UserClient> implements IUserSt
     this._user.setValue(null);
     this._flags.setValue({});
     this.rootStore.notificationsStore.clear();
+    this.rootStore.recommendationsStore.clear();
 
     return Promise.resolve();
   };
