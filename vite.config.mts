@@ -54,12 +54,17 @@ export default defineConfig(({ mode }) => {
 
   const proxyPort = process.env.API_PROXY_PORT;
   const proxyTargetEnv = process.env.VITE_API_PROXY_TARGET;
+  const devHost = process.env.VITE_DEV_HOST ?? '0.0.0.0';
+  const devPort = Number(process.env.VITE_DEV_PORT ?? 8080);
+  const mediaProxyTarget = process.env.VITE_MEDIA_PROXY_TARGET ?? 'http://127.0.0.1:9000';
 
   /** По умолчанию бэкенд Dancehub (docker compose) — порт 8000; см. .env.example */
   const proxyTarget =
     proxyTargetEnv ?? (proxyPort ? `http://localhost:${proxyPort}` : 'http://localhost:8000');
 
   const serverConfig = {
+    host: devHost,
+    port: devPort,
     proxy: {
       '/api': {
         target: proxyTarget,
@@ -68,6 +73,11 @@ export default defineConfig(({ mode }) => {
       },
       '/media': {
         target: proxyTarget,
+        changeOrigin: true,
+        secure: false,
+      },
+      '/dancehub-media': {
+        target: mediaProxyTarget,
         changeOrigin: true,
         secure: false,
       },
